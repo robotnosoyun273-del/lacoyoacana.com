@@ -1,0 +1,26 @@
+node_modules/
+.claude/
+deploy/
+instagram-data.json
+scrape-instagram.js
+scrape-manolo.js
+package.json
+package-lock.json
+CLAUDE.md
+INSTRUCCIONES.md
+
+# Otras webs del proyecto (no pertenecen a este repo)
+tacos-manolo.html
+piloncillo-y-cascabel.html
+elcentenario.html
+el-beneficio-bistrot.html
+elvilsito.html
+lasecina.html
+avellaneda-cafe-landing.html
+
+# Assets de otros clientes
+assets/manolo/
+assets/piloncillo/
+assets/elcentenario/
+assets/elvilsito/
+assets/lasecina/

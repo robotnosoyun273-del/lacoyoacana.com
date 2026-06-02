@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Coyoacana — Cantina Mexicana · Coyoacán CDMX</title>
+  <meta name="description" content="Cantina mexicana tradicional en Coyoacán. Cochinita pibil, arrachera, mariachi en vivo. Higuera 14, CDMX. Abiertos todos los días.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --naranja:  #E8621A;
+    --naranja2: #C84F10;
+    --naranja3: #FF8840;
+    --oscuro:   #1C0E00;
+    --oscuro2:  #2E1800;
+    --crema:    #FDF3E3;
+    --crema2:   #F0DEC0;
+    --oro:      #C8922A;
+    --oro2:     #E8B04A;
+    --gris:     #7A6A5A;
+    --borde:    rgba(255,255,255,0.08);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--crema);
+    color: var(--oscuro);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── iOS EMOJIS ── */
+  .e {
+    display: inline-block;
+    width: 1.15em; height: 1.15em;
+    vertical-align: -0.2em;
+    object-fit: contain;
+  }
+  .e-md {
+    display: inline-block;
+    width: 1.6rem; height: 1.6rem;
+    object-fit: contain;
+    vertical-align: middle;
+  }
+  .e-lg {
+    display: inline-block;
+    width: 2.2rem; height: 2.2rem;
+    object-fit: contain;
+  }
+  .e-xl {
+    display: inline-block;
+    width: 3.2rem; height: 3.2rem;
+    object-fit: contain;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    background: rgba(28,14,0,0.75);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--borde);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo-mini {
+    width: 36px; height: 36px;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--crema);
+    letter-spacing: 0.01em;
+  }
+  .nav-links {
+    display: flex; gap: 1.5rem;
+    font-size: 0.8rem; font-weight: 500;
+    color: rgba(253,243,227,0.65);
+  }
+  .nav-links a:hover { color: var(--naranja3); }
+  @media (max-width: 520px) { .nav-links { display: none; } }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100svh;
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 90px 24px 56px;
+    text-align: center;
+    overflow: hidden;
+    background: #000;
+  }
+  /* Grid animado lento */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,98,26,0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,98,26,0.10) 1px, transparent 1px);
+    background-size: 64px 64px;
+    animation: gridDrift 28s linear infinite;
+  }
+  .hero-grid::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%,
+      transparent 20%, rgba(0,0,0,0.72) 100%);
+  }
+  @keyframes gridDrift {
+    from { background-position: 0 0; }
+    to   { background-position: 64px 64px; }
+  }
+  /* Cenefa superior animada */
+  .hero-tape {
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--naranja) 0px, var(--naranja) 24px,
+      var(--oro) 24px, var(--oro) 48px,
+      var(--oscuro) 48px, var(--oscuro) 72px,
+      var(--crema) 72px, var(--crema) 96px
+    );
+  }
+
+  .hero-inner { position: relative; z-index: 2; }
+
+  /* LOGO SVG */
+  .hero-logo {
+    width: min(260px, 58vw); height: auto;
+    margin: 0 auto 20px;
+    filter: drop-shadow(0 0 40px rgba(232,98,26,0.55));
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,98,26,0.15);
+    border: 1px solid rgba(232,98,26,0.35);
+    color: var(--naranja3);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-top: 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(62px, 16vw, 118px);
+    font-weight: 900;
+    color: var(--crema);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 0;
+  }
+  .hero h1 em { color: var(--naranja3); font-style: italic; }
+
+  .hero-sub {
+    font-size: clamp(14px, 3.5vw, 17px);
+    color: rgba(253,243,227,0.6);
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Google rating */
+  .hero-rating {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 10px 20px;
+    margin-bottom: 32px;
+  }
+  .rating-stars { color: #FFD60A; font-size: 17px; letter-spacing: 2px; }
+  .rating-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--crema);
+  }
+  .rating-detail { text-align: left; }
+  .rating-label { font-size: 12px; color: rgba(253,243,227,0.55); line-height: 1.3; }
+  .rating-source { font-size: 10px; color: var(--naranja3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* CTAs */
+  .hero-ctas {
+    display: flex; flex-direction: column; gap: 11px;
+    width: 100%; max-width: 320px;
+    margin: 0 auto;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 22px;
+    border-radius: 14px;
+    font-size: 15px; font-weight: 700;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer; border: none;
+    letter-spacing: 0.01em;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-orange {
+    background: var(--naranja);
+    color: #fff;
+    box-shadow: 0 5px 22px rgba(232,98,26,0.5);
+  }
+  .btn-orange:hover { background: var(--naranja3); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.22);
+    color: var(--crema);
+  }
+  .btn-ghost:hover { border-color: var(--naranja3); color: var(--naranja3); }
+  .btn-oro {
+    background: var(--oro);
+    color: var(--oscuro);
+  }
+  .btn-oro:hover { background: var(--oro2); }
+
+  /* Scroll hint */
+  .hero-scroll {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: rgba(253,243,227,0.35);
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, transparent, rgba(232,98,26,0.6));
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--naranja);
+    padding: 20px 16px;
+    display: flex; justify-content: center;
+  }
+  .stat-item {
+    flex: 1; max-width: 140px;
+    text-align: center; padding: 0 10px;
+    border-right: 1px solid rgba(255,255,255,0.25);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 900;
+    color: #fff; line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px; font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase; letter-spacing: 0.07em;
+    margin-top: 3px;
+  }
+
+  /* ── FOTO STRIP ── */
+  .photo-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    height: 320px;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .strip-img {
+    overflow: hidden;
+    position: relative;
+  }
+  .strip-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .strip-img:hover img { transform: scale(1.05); }
+  @media (max-width: 600px) {
+    .photo-strip { grid-template-columns: 1fr 1fr; height: 220px; }
+    .strip-img:first-child { grid-column: span 2; }
+  }
+
+  /* ── SECCIONES COMUNES ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 60px 0; }
+  .sec-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--naranja);
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 700;
+    color: var(--oscuro);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .sec-title em { color: var(--naranja); font-style: italic; }
+  .sec-sub { font-size: 15px; color: var(--gris); line-height: 1.7; }
+
+  /* ── ABOUT ── */
+  .about { background: #fff; }
+  .feat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .feat-card {
+    background: var(--crema);
+    border: 1px solid var(--crema2);
+    border-radius: 18px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .feat-icon { margin-bottom: 8px; }
+  .feat-name { font-size: 13px; font-weight: 700; color: var(--oscuro); }
+  .feat-desc { font-size: 12px; color: var(--gris); margin-top: 3px; }
+
+  /* ── GALLERY ── */
+  .gallery { background: var(--oscuro); padding: 48px 0; }
+  .gallery-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--crema); text-align: center;
+    margin-bottom: 24px;
+    padding: 0 20px;
+  }
+  .gallery-title em { color: var(--naranja3); font-style: italic; }
+  .gal-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0 20px 12px;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .gal-scroll::-webkit-scrollbar { display: none; }
+  .gal-card {
+    flex: 0 0 240px;
+    height: 300px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    scroll-snap-align: start;
+    border: 2px solid rgba(232,98,26,0.2);
+  }
+  .gal-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .gal-card:hover img { transform: scale(1.08); }
+  .gal-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(28,14,0,0.85) 0%, transparent 100%);
+    padding: 20px 14px 12px;
+    color: var(--crema);
+    font-size: 13px; font-weight: 600;
+  }
+  @media (min-width: 640px) {
+    .gal-card { flex: 0 0 280px; height: 360px; }
+  }
+
+  /* ── MENÚ ── */
+  .menu-section { background: var(--crema); }
+  .menu-tabs {
+    display: flex; gap: 8px;
+    overflow-x: auto; padding-bottom: 4px;
+    margin-bottom: 24px;
+    scrollbar-width: none;
+  }
+  .menu-tabs::-webkit-scrollbar { display: none; }
+  .menu-tab {
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 7px;
+    padding: 9px 18px;
+    border-radius: 100px;
+    border: 2px solid var(--crema2);
+    background: #fff;
+    font-size: 13px; font-weight: 600;
+    color: var(--oscuro2);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .menu-tab.active { background: var(--naranja); border-color: var(--naranja); color: #fff; }
+  .menu-cat { display: none; }
+  .menu-cat.active { display: block; }
+  .cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--naranja2);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cat-title::after { content: ''; flex: 1; height: 1px; background: var(--crema2); }
+  .menu-items { display: flex; flex-direction: column; }
+  .menu-item {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--crema2);
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .mi-info { flex: 1; }
+  .mi-name { font-size: 15px; font-weight: 600; color: var(--oscuro); margin-bottom: 3px; }
+  .mi-desc { font-size: 13px; color: var(--gris); line-height: 1.5; }
+  .mi-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 9px; border-radius: 100px; margin-top: 5px;
+  }
+  .tag-hot { background: #FFF0E0; color: #B85000; }
+  .tag-sig { background: #F0EDFF; color: #5B21B6; }
+  .mi-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px; font-weight: 700;
+    color: var(--naranja); white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Menu real photo */
+  .menu-photo-link {
+    display: block;
+    margin-top: 24px;
+    border-radius: 16px; overflow: hidden;
+    border: 2px solid var(--crema2);
+    position: relative;
+  }
+  .menu-photo-link img { width: 100%; height: 200px; object-fit: cover; object-position: top; }
+  .menu-photo-overlay {
+    position: absolute; inset: 0;
+    background: rgba(28,14,0,0.45);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 14px; gap: 8px;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .menu-photo-link:hover .menu-photo-overlay { opacity: 1; }
+  .menu-nota {
+    margin-top: 20px;
+    background: var(--crema2);
+    border-left: 4px solid var(--oro);
+    border-radius: 0 12px 12px 0;
+    padding: 13px 15px;
+    font-size: 13px; color: var(--oscuro2);
+  }
+
+  /* ── INSTAGRAM SECTION ── */
+  .ig-section { background: var(--oscuro); padding: 60px 0; }
+  .ig-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px;
+    padding: 0 20px;
+  }
+  .ig-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 2.5px solid transparent;
+    background:
+      linear-gradient(var(--oscuro), var(--oscuro)) padding-box,
+      linear-gradient(135deg, #E8621A, #F7A44A, #E84393) border-box;
+    overflow: hidden; flex-shrink: 0;
+  }
+  .ig-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .ig-info { flex: 1; }
+  .ig-handle {
+    font-weight: 700; font-size: 15px;
+    color: var(--crema);
+  }
+  .ig-stats {
+    font-size: 12px; color: rgba(253,243,227,0.5);
+    margin-top: 2px;
+  }
+  .ig-stats strong { color: rgba(253,243,227,0.85); }
+  .ig-follow {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: linear-gradient(135deg, #E8621A, #E84393);
+    color: #fff; border-radius: 10px;
+    padding: 9px 18px;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-bottom: 20px;
+  }
+  .ig-post {
+    aspect-ratio: 1;
+    position: relative; overflow: hidden;
+    background: var(--oscuro2);
+    cursor: pointer;
+  }
+  .ig-post img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .ig-post:hover img { transform: scale(1.1); }
+  .ig-overlay {
+    position: absolute; inset: 0;
+    background: rgba(28,14,0,0.55);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .ig-post:hover .ig-overlay { opacity: 1; }
+  .ig-overlay svg { width: 28px; height: 28px; fill: #fff; }
+
+  .ig-cta {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px;
+    margin: 0 20px;
+    padding: 15px;
+    border: 1.5px solid rgba(232,98,26,0.3);
+    border-radius: 14px;
+    color: rgba(253,243,227,0.7);
+    font-size: 14px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .ig-cta:hover { border-color: var(--naranja); color: var(--crema); }
+
+  /* ── EXPERIENCE ── */
+  .experience { background: #fff; }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .exp-card {
+    border-radius: 20px; padding: 22px 16px;
+    position: relative; overflow: hidden;
+  }
+  .exp-card-dark { background: var(--oscuro); color: var(--crema); }
+  .exp-card-orange { background: var(--naranja); color: #fff; }
+  .exp-card-cream { background: var(--crema); border: 1px solid var(--crema2); }
+  .exp-card.wide { grid-column: span 2; display: flex; align-items: center; gap: 18px; }
+  .exp-icon { margin-bottom: 10px; }
+  .exp-card.wide .exp-icon { margin-bottom: 0; flex-shrink: 0; }
+  .exp-title { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .exp-desc { font-size: 13px; opacity: 0.75; line-height: 1.5; }
+  .exp-card.wide .exp-title { font-size: 18px; }
+  .exp-card.wide .exp-desc { font-size: 14px; opacity: 0.85; }
+
+  /* Photo feature card */
+  .exp-photo-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    height: 200px;
+    grid-column: span 2;
+  }
+  .exp-photo-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .exp-photo-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(28,14,0,0.75) 0%, transparent 60%);
+    display: flex; align-items: center;
+    padding: 24px;
+    color: var(--crema);
+  }
+  .exp-photo-card-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+  }
+  .exp-photo-card-overlay p { font-size: 13px; opacity: 0.75; margin-top: 4px; }
+
+  /* ── HORARIOS ── */
+  .horarios { background: var(--oscuro); }
+  .horarios .sec-tag { color: var(--oro2); }
+  .horarios .sec-title { color: var(--crema); }
+  .horarios .sec-sub { color: rgba(253,243,227,0.6); }
+  .hours-table {
+    margin-top: 28px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hour-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px;
+  }
+  .hour-row:last-child { border-bottom: none; }
+  .hour-row:nth-child(odd) { background: rgba(255,255,255,0.03); }
+  .hour-day { font-weight: 600; color: var(--crema); }
+  .hour-time { color: var(--oro2); font-weight: 500; }
+  .hour-badge {
+    background: var(--naranja);
+    color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 9px; border-radius: 100px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .open-indicator {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 18px;
+    font-size: 13px; color: rgba(253,243,227,0.55);
+  }
+  .dot-green {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74,222,128,0.6);
+    animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── RESEÑAS ── */
+  .resenas { background: var(--crema); }
+  .review-cards {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-top: 28px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid var(--crema2);
+  }
+  .review-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .review-av {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: #fff;
+    flex-shrink: 0;
+  }
+  .review-name { font-weight: 700; font-size: 14px; color: var(--oscuro); }
+  .review-stars { color: #FFD60A; font-size: 13px; }
+  .review-source { font-size: 11px; color: var(--gris); }
+  .review-text { font-size: 14px; color: var(--oscuro2); line-height: 1.65; font-style: italic; }
+  .review-cta {
+    text-align: center; margin-top: 20px;
+    font-size: 14px; color: var(--gris);
+  }
+  .review-cta a { color: var(--naranja); font-weight: 600; }
+
+  /* ── UBICACIÓN ── */
+  .ubicacion { background: #fff; }
+  .map-wrap {
+    margin-top: 28px;
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(28,14,0,0.12);
+    border: 2px solid var(--crema2);
+  }
+  .map-wrap iframe { width: 100%; height: 260px; display: block; border: none; }
+  .address-row {
+    background: var(--crema);
+    padding: 15px 20px;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 12px;
+  }
+  .address-text { font-size: 14px; color: var(--oscuro2); font-weight: 500; }
+  .address-link { font-size: 13px; font-weight: 700; color: var(--naranja); white-space: nowrap; flex-shrink: 0; }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--naranja);
+    padding: 64px 20px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cta-final::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -60px;
+    width: 280px; height: 280px; border-radius: 50%;
+    background: rgba(28,14,0,0.1);
+  }
+  .cta-final .sec-tag { color: rgba(255,255,255,0.75); }
+  .cta-final .sec-title { color: #fff; }
+  .cta-final .sec-sub { color: rgba(255,255,255,0.8); max-width: 440px; margin: 0 auto 32px; }
+  .cta-btns {
+    display: flex; flex-direction: column; gap: 11px;
+    max-width: 320px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .btn-white { background: #fff; color: var(--naranja); font-weight: 700; }
+  .btn-white:hover { background: var(--crema); }
+  .btn-dark-outline {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.4);
+    color: #fff;
+  }
+  .btn-dark-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--oscuro);
+    padding: 32px 20px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--crema);
+    margin-bottom: 12px;
+  }
+  .footer-links {
+    display: flex; justify-content: center;
+    flex-wrap: wrap; gap: 18px;
+    margin-bottom: 14px;
+  }
+  .footer-links a { font-size: 13px; color: rgba(253,243,227,0.5); }
+  .footer-links a:hover { color: var(--naranja3); }
+  .footer-copy { font-size: 11px; color: rgba(253,243,227,0.3); }
+
+  /* ── STICKY MOBILE BAR ── */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 1px solid var(--crema2);
+    display: flex; gap: 8px;
+    padding: 10px 14px;
+    box-shadow: 0 -6px 24px rgba(28,14,0,0.12);
+    z-index: 200;
+  }
+  .sticky-bar .btn { flex: 1; padding: 13px 8px; font-size: 13px; border-radius: 12px; }
+  body { padding-bottom: 72px; }
+
+  @media (min-width: 640px) {
+    .hero-ctas { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .hero-ctas .btn { flex: 1; min-width: 140px; }
+    .feat-grid { grid-template-columns: repeat(4, 1fr); }
+    .exp-grid { grid-template-columns: repeat(3, 1fr); }
+    .exp-card.wide { grid-column: span 3; }
+    .exp-photo-card { grid-column: span 3; height: 260px; }
+    .review-cards { display: grid; grid-template-columns: 1fr 1fr; }
+    body { padding-bottom: 0; }
+    .sticky-bar { display: none; }
+    section { padding: 72px 0; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-brand">
+    <!-- Mini logo SVG para nav -->
+    <svg class="nav-logo-mini" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 74 L8 34 A32 32 0 0 1 72 34 L72 74 Z" fill="none" stroke="#E8621A" stroke-width="4"/>
+      <!-- coyote simplified shapes -->
+      <ellipse cx="40" cy="60" rx="14" ry="10" fill="#E8621A"/>
+      <ellipse cx="32" cy="50" rx="9" ry="12" fill="#E8621A" transform="rotate(15 32 50)"/>
+      <ellipse cx="30" cy="37" rx="8" ry="7" fill="#E8621A" transform="rotate(-20 30 37)"/>
+      <ellipse cx="24" cy="42" rx="7" ry="5" fill="#E8621A" transform="rotate(-10 24 42)"/>
+      <polygon points="26,29 30,20 34,29" fill="#E8621A"/>
+      <polygon points="32,31 36,22 40,31" fill="#E8621A"/>
+      <path d="M 50 55 Q 64 44 60 32" stroke="#E8621A" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="nav-name">La Coyoacana</span>
+  </div>
+  <div class="nav-links">
+    <a href="#menu">Menú</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#ubicacion">Ubicación</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tape"></div>
+
+  <div class="hero-inner">
+    <!-- LOGO SVG principal (el coyote) -->
+    <svg class="hero-logo" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo La Coyoacana">
+      <!-- Marco tipo arco (ventana/puerta) -->
+      <path d="M12 186 L12 76 A68 68 0 0 1 148 76 L148 186 Z"
+            fill="rgba(255,255,255,0.04)" stroke="#E8621A" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="12" y1="186" x2="148" y2="186" stroke="#E8621A" stroke-width="5"/>
+
+      <!-- COYOTE SILHOUETTE (naranja, howling, sitting) -->
+      <!-- Cuerpo trasero/cuartos traseros -->
+      <ellipse cx="82" cy="148" rx="28" ry="19" fill="#E8621A"/>
+      <!-- Cuartos delanteros / pecho -->
+      <ellipse cx="62" cy="140" rx="18" ry="22" fill="#E8621A" transform="rotate(12 62 140)"/>
+      <!-- Patas delanteras -->
+      <ellipse cx="50" cy="162" rx="10" ry="7" fill="#E8621A"/>
+      <ellipse cx="68" cy="164" rx="10" ry="7" fill="#E8621A"/>
+      <!-- Cuello -->
+      <ellipse cx="52" cy="122" rx="12" ry="17" fill="#E8621A" transform="rotate(-18 52 122)"/>
+      <!-- Cabeza -->
+      <ellipse cx="42" cy="102" rx="17" ry="14" fill="#E8621A" transform="rotate(-30 42 102)"/>
+      <!-- Hocico -->
+      <ellipse cx="27" cy="112" rx="13" ry="8" fill="#E8621A" transform="rotate(-12 27 112)"/>
+      <!-- Oreja delantera -->
+      <polygon points="36,88 42,68 50,88" fill="#E8621A"/>
+      <!-- Oreja trasera -->
+      <polygon points="46,90 52,70 60,90" fill="#E8621A"/>
+      <!-- Cola (hacia arriba) -->
+      <path d="M 106 140 Q 130 118 124 98 Q 120 86 128 80"
+            stroke="#E8621A" stroke-width="8" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Texto "cantina" -->
+      <text x="80" y="200" text-anchor="middle"
+            font-size="10" fill="rgba(255,255,255,0.5)"
+            font-family="Georgia, 'Times New Roman', serif"
+            font-style="italic" letter-spacing="4">cantina</text>
+    </svg>
+
+    <h1>La <em>Coyoacana</em></h1>
+
+    <div class="hero-badge">
+      <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f1f2-1f1fd.png" alt="🇲🇽">
+      Cantina Mexicana · Coyoacán, CDMX
+    </div>
+
+    <p class="hero-sub">El mejor ambiente al sur de la ciudad</p>
+
+    <div class="hero-rating">
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-num">4.3</div>
+      <div class="rating-detail">
+        <div class="rating-label">+11,900 reseñas</div>
+        <div class="rating-source">Google · Foursquare 8.4</div>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="tel:+525556585337" class="btn btn-orange">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4de.png" alt="📞">
+        Llamar ahora
+      </a>
+      <a href="#menu" class="btn btn-ghost">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f37d-fe0f.png" alt="🍽">
+        Ver menú
+      </a>
+      <a href="#ubicacion" class="btn btn-ghost">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4cd.png" alt="📍">
+        Cómo llegar
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">4.3★</div>
+    <div class="stat-label">Google Maps</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">11K+</div>
+    <div class="stat-label">Reseñas</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">14K</div>
+    <div class="stat-label">Seguidores IG</div>
+  </div>
+</div>
+
+<!-- ── FOTO STRIP ── -->
+<div class="photo-strip">
+  <div class="strip-img">
+    <img src="assets/lacoyoacana/terraza.jpg" alt="Terraza La Coyoacana" loading="lazy">
+  </div>
+  <div class="strip-img">
+    <img src="assets/lacoyoacana/drinks-cazadores.jpg" alt="Bebidas Tequila Cazadores" loading="lazy">
+  </div>
+  <div class="strip-img">
+    <img src="assets/lacoyoacana/interior-papelpicado.jpg" alt="Interior con papel picado" loading="lazy">
+  </div>
+</div>
+
+<!-- ── SOBRE NOSOTROS ── -->
+<section class="about">
+  <div class="container">
+    <span class="sec-tag">¿Quiénes somos?</span>
+    <h2 class="sec-title">Una cantina con <em>alma</em> de barrio</h2>
+    <p class="sec-sub">
+      A solo pasos del Jardín Hidalgo de Coyoacán, La Coyoacana es el lugar donde los locales se reúnen
+      y los visitantes se enamoran de México. Decoración rústica, papel picado de colores, mariachi en vivo
+      y una cocina que abraza desde el primer bocado.
+    </p>
+
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">
+          <img class="e-lg" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f3ba.png" alt="🎺">
+        </div>
+        <div class="feat-name">Mariachi en vivo</div>
+        <div class="feat-desc">Fines de semana desde las 4pm</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <img class="e-lg" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f37a.png" alt="🍺">
+        </div>
+        <div class="feat-name">Bar completo</div>
+        <div class="feat-desc">Tequila, mezcal, cerveza, vinos</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <img class="e-lg" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f33f.png" alt="🌿">
+        </div>
+        <div class="feat-name">Terraza exterior</div>
+        <div class="feat-desc">Ambiente al aire libre con árboles</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <img class="e-lg" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4b3.png" alt="💳">
+        </div>
+        <div class="feat-name">Acepta tarjetas</div>
+        <div class="feat-desc">Estacionamiento disponible</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALERÍA ── -->
+<div class="gallery">
+  <h2 class="gallery-title">Así se vive <em>La Coyoacana</em></h2>
+  <div class="gal-scroll">
+    <div class="gal-card">
+      <img src="assets/lacoyoacana/neon-sign.jpg" alt="Letrero de neón La Coyoacana" loading="lazy">
+      <div class="gal-label">El lugar que te espera</div>
+    </div>
+    <div class="gal-card">
+      <img src="assets/lacoyoacana/ambiente-grupo.jpg" alt="Grupos de amigos en La Coyoacana" loading="lazy">
+      <div class="gal-label">Para disfrutar en grupo</div>
+    </div>
+    <div class="gal-card">
+      <img src="assets/lacoyoacana/comida-enchiladas.jpg" alt="Enchiladas con mole" loading="lazy">
+      <div class="gal-label">Cocina mexicana auténtica</div>
+    </div>
+    <div class="gal-card">
+      <img src="assets/lacoyoacana/drinks-sangrita.jpg" alt="Drinks La Coyoacana" loading="lazy">
+      <div class="gal-label">La cantina de verdad</div>
+    </div>
+    <div class="gal-card">
+      <img src="assets/lacoyoacana/terraza.jpg" alt="Terraza cubierta La Coyoacana" loading="lazy">
+      <div class="gal-label">Terraza al aire libre</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MENÚ ── -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <span class="sec-tag">Lo que servimos</span>
+    <h2 class="sec-title">Nuestro <em>menú</em></h2>
+    <p class="sec-sub">Cocina mexicana tradicional. Precios en MXN.</p>
+
+    <div class="menu-tabs" style="margin-top:24px;">
+      <button class="menu-tab active" onclick="showTab('antojitos',this)">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f958.png" alt="🥘"> Antojitos
+      </button>
+      <button class="menu-tab" onclick="showTab('platillos',this)">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f37d-fe0f.png" alt="🍽"> Platillos
+      </button>
+      <button class="menu-tab" onclick="showTab('parrilla',this)">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f969.png" alt="🥩"> Parrilla
+      </button>
+      <button class="menu-tab" onclick="showTab('tortas',this)">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f96a.png" alt="🥪"> Tortas
+      </button>
+      <button class="menu-tab" onclick="showTab('bebidas',this)">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f379.png" alt="🍹"> Bebidas
+      </button>
+    </div>
+
+    <!-- ANTOJITOS -->
+    <div class="menu-cat active" id="cat-antojitos">
+      <div class="cat-title">
+        <img class="e-md" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f958.png" alt="🥘"> Antojitos Mexicanos
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Tacos de Cochinita Pibil</div>
+            <div class="mi-desc">Cerdo en achiote cocción lenta, cebolla morada encurtida y tortilla de maíz</div>
+            <span class="mi-tag tag-hot">⭐ Más pedido</span>
+          </div>
+          <div class="mi-price">$195</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Queso Fundido</div>
+            <div class="mi-desc">Queso Oaxaca derretido con chorizo, tortillas artesanales</div>
+          </div>
+          <div class="mi-price">$185</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Guacamole de Molcajete</div>
+            <div class="mi-desc">Preparado al momento, aguacate Hass, cilantro, chile serrano, totopos</div>
+            <span class="mi-tag tag-hot">⭐ Favorito</span>
+          </div>
+          <div class="mi-price">$165</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Chistorra a la Plancha</div>
+            <div class="mi-desc">Chorizo español a la plancha, tortillas y salsas de la casa</div>
+          </div>
+          <div class="mi-price">$180</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Chilaquiles</div>
+            <div class="mi-desc">En salsa verde o roja, pollo deshebrado, crema, queso y cebolla</div>
+            <span class="mi-tag tag-hot">⭐ Clásico</span>
+          </div>
+          <div class="mi-price">$195</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Sopes</div>
+            <div class="mi-desc">Tres piezas con frijoles, carne a elegir, crema y queso</div>
+          </div>
+          <div class="mi-price">$165</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Tlacoyos</div>
+            <div class="mi-desc">De frijol o habas, nopales, queso fresco y salsa verde</div>
+          </div>
+          <div class="mi-price">$155</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATILLOS -->
+    <div class="menu-cat" id="cat-platillos">
+      <div class="cat-title">
+        <img class="e-md" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f37d-fe0f.png" alt="🍽"> Platillos Principales
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Enchiladas Verdes con Pollo</div>
+            <div class="mi-desc">Tortillas en salsa verde, pollo deshebrado, crema, queso fresco</div>
+            <span class="mi-tag tag-sig">✦ Especialidad</span>
+          </div>
+          <div class="mi-price">$235</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Mole con Pollo y Arroz</div>
+            <div class="mi-desc">Mole negro tradicional, pollo, arroz y frijoles refritos</div>
+            <span class="mi-tag tag-sig">✦ Especialidad</span>
+          </div>
+          <div class="mi-price">$245</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Pozole Rojo</div>
+            <div class="mi-desc">Caldo con maíz cacahuazintle, cerdo, orégano, tostadas y todos los toppings</div>
+          </div>
+          <div class="mi-price">$220</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Barbacoa de Hoyo</div>
+            <div class="mi-desc">Con guacamole, frijoles refritos, consomé y tortillas</div>
+            <span class="mi-tag tag-hot">⭐ Domingos</span>
+          </div>
+          <div class="mi-price">$260</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Chamorro</div>
+            <div class="mi-desc">Al horno, suave y jugoso, con guarnición a elegir</div>
+          </div>
+          <div class="mi-price">$295</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARRILLA -->
+    <div class="menu-cat" id="cat-parrilla">
+      <div class="cat-title">
+        <img class="e-md" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f969.png" alt="🥩"> De la Parrilla
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Tampiqueña de Filete</div>
+            <div class="mi-desc">Filete a la plancha, enchilada, rajas con queso, arroz y frijoles</div>
+            <span class="mi-tag tag-sig">✦ Estrella de la casa</span>
+          </div>
+          <div class="mi-price">$410</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Rib Eye a la Parrilla</div>
+            <div class="mi-desc">Con papa al horno o papas a la francesa, ensalada</div>
+          </div>
+          <div class="mi-price">$480</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Arrachera</div>
+            <div class="mi-desc">Marinada en limón, al carbón, con guacamole y tortillas</div>
+            <span class="mi-tag tag-hot">⭐ Más pedido</span>
+          </div>
+          <div class="mi-price">$350</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Molcajete de Arrachera</div>
+            <div class="mi-desc">Con queso, chicharrón, cebollitas y chistorra. Para compartir</div>
+            <span class="mi-tag tag-sig">✦ Para compartir</span>
+          </div>
+          <div class="mi-price">$375</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Filete de Pescado</div>
+            <div class="mi-desc">A la plancha o empanizado, con ensalada y papas</div>
+          </div>
+          <div class="mi-price">$285</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TORTAS -->
+    <div class="menu-cat" id="cat-tortas">
+      <div class="cat-title">
+        <img class="e-md" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f96a.png" alt="🥪"> Las Tortas — Super Grandes
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Torta Coyoacana</div>
+            <div class="mi-desc">Chistorra, guacamole y quesillo · La original de la casa</div>
+            <span class="mi-tag tag-sig">✦ La original</span>
+          </div>
+          <div class="mi-price">$95</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Torta de Cochinita</div>
+            <div class="mi-desc">Pibil, cebolla morada encurtida, jalapeño</div>
+            <span class="mi-tag tag-hot">⭐ Favorita</span>
+          </div>
+          <div class="mi-price">$75</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Torta de Mole</div>
+            <div class="mi-desc">Pollo en mole negro, frijoles, crema</div>
+          </div>
+          <div class="mi-price">$88</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Torta de Milanesa</div>
+            <div class="mi-desc">Res empanizada, frijoles, aguacate, jitomate</div>
+          </div>
+          <div class="mi-price">$90</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Torta de Lomo de Cerdo</div>
+            <div class="mi-desc">Con chile chipotle, frijoles y verduras</div>
+          </div>
+          <div class="mi-price">$78</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="menu-cat" id="cat-bebidas">
+      <div class="cat-title">
+        <img class="e-md" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f379.png" alt="🍹"> Bebidas
+      </div>
+      <div class="menu-items">
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Mojito de Frutos Rojos</div>
+            <div class="mi-desc">Ron blanco, frutos del bosque, menta, limonada natural</div>
+            <span class="mi-tag tag-hot">⭐ Favorito</span>
+          </div>
+          <div class="mi-price">$120</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Margarita de la Casa</div>
+            <div class="mi-desc">Tequila blanco, triple sec, limón, sal esmerilada</div>
+          </div>
+          <div class="mi-price">$130</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Tequila Cazadores</div>
+            <div class="mi-desc">En jarro tradicional de barro, con sangrita y limones</div>
+            <span class="mi-tag tag-sig">✦ Ícono de la casa</span>
+          </div>
+          <div class="mi-price">$115</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Mezcal Artesanal</div>
+            <div class="mi-desc">Selección de mezcales oaxaqueños de temporada</div>
+          </div>
+          <div class="mi-price">$145</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Michelada</div>
+            <div class="mi-desc">Clamato, limón, sal, salsa inglesa y chile de tu elección</div>
+            <span class="mi-tag tag-hot">⭐ Clásico</span>
+          </div>
+          <div class="mi-price">$85</div>
+        </div>
+        <div class="menu-item">
+          <div class="mi-info">
+            <div class="mi-name">Cerveza Artesanal</div>
+            <div class="mi-desc">Selección local de temporada</div>
+          </div>
+          <div class="mi-price">$95</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Foto del menú real -->
+    <a href="assets/lacoyoacana/menu-real.jpg" target="_blank" class="menu-photo-link" title="Ver menú completo">
+      <img src="assets/lacoyoacana/menu-real.jpg" alt="Menú físico La Coyoacana" loading="lazy">
+      <div class="menu-photo-overlay">
+        <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4f8.png" alt="📸">
+        Ver menú completo
+      </div>
+    </a>
+
+    <div class="menu-nota">
+      <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4a1.png" alt="💡">
+      <strong>Precio promedio:</strong> $200–$800 MXN por persona · Efectivo y tarjeta · Domingos: parrilla de carbón desde las 12pm
+    </div>
+  </div>
+</section>
+
+<!-- ── INSTAGRAM ── -->
+<section class="ig-section" id="instagram">
+  <div class="ig-header">
+    <div class="ig-avatar">
+      <img src="assets/lacoyoacana/neon-sign.jpg" alt="La Coyoacana">
+    </div>
+    <div class="ig-info">
+      <div class="ig-handle">@la.coyoacanaoficial</div>
+      <div class="ig-stats">
+        <strong>479</strong> publicaciones &nbsp;·&nbsp;
+        <strong>14K</strong> seguidores
+      </div>
+    </div>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-follow">
+      <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4f8.png" alt="📸">
+      Seguir
+    </a>
+  </div>
+
+  <div class="ig-grid">
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/comida-enchiladas.jpg" alt="Enchiladas La Coyoacana" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/drinks-cazadores.jpg" alt="Tequila Cazadores" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/neon-sign.jpg" alt="Letrero neón La Coyoacana" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/terraza.jpg" alt="Terraza La Coyoacana" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/ambiente-grupo.jpg" alt="Ambiente grupo amigos" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/drinks-sangrita.jpg" alt="Sangrita y tequila" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/interior-papelpicado.jpg" alt="Interior papel picado" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/drinks-tequila.jpg" alt="Shots de tequila" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-post">
+      <img src="assets/lacoyoacana/menu-real.jpg" alt="Menú La Coyoacana" loading="lazy">
+      <div class="ig-overlay"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+    </a>
+  </div>
+
+  <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="ig-cta">
+    <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4f8.png" alt="📸">
+    Ver todas las publicaciones en Instagram
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+  </a>
+</section>
+
+<!-- ── EXPERIENCIA ── -->
+<section class="experience">
+  <div class="container">
+    <span class="sec-tag">La experiencia completa</span>
+    <h2 class="sec-title">Más que comer, <em>vivir</em> México</h2>
+
+    <div class="exp-grid">
+      <!-- Foto card wide -->
+      <div class="exp-photo-card">
+        <img src="assets/lacoyoacana/interior-papelpicado.jpg" alt="Interior La Coyoacana con papel picado">
+        <div class="exp-photo-card-overlay">
+          <div>
+            <h3>Papel picado y madera</h3>
+            <p>La decoración que solo encuentras en las cantinas de verdad</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card exp-card-dark">
+        <div class="exp-icon">
+          <img class="e-lg" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f3ba.png" alt="🎺">
+        </div>
+        <div class="exp-title">Mariachi en Vivo</div>
+        <div class="exp-desc">Vie, Sáb y Dom. La música tradicional que llena el corazón.</div>
+      </div>
+      <div class="exp-card exp-card-orange">
+        <div class="exp-icon">
+          <img class="e-lg" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f525.png" alt="🔥">
+        </div>
+        <div class="exp-title">Parrilla de Carbón</div>
+        <div class="exp-desc">Los domingos encienden la parrilla desde las 12pm.</div>
+      </div>
+      <div class="exp-card exp-card-dark">
+        <div class="exp-icon">
+          <img class="e-lg" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f465.png" alt="👥">
+        </div>
+        <div class="exp-title">Para grupos</div>
+        <div class="exp-desc">Mesas grandes para reuniones, cumpleaños y celebraciones.</div>
+      </div>
+
+      <!-- Wide card mariachi + foto -->
+      <div class="exp-card exp-card-cream wide">
+        <div class="exp-icon">
+          <img class="e-xl" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f3c6.png" alt="🏆">
+        </div>
+        <div>
+          <div class="exp-title" style="color:var(--oscuro);">189° de 9,429 restaurantes en CDMX</div>
+          <div class="exp-desc" style="color:var(--gris);">Clasificada por Tripadvisor entre los mejores de toda la Ciudad de México. +11,900 reseñas en Google con 4.3 estrellas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HORARIOS ── -->
+<section class="horarios" id="horarios">
+  <div class="container">
+    <span class="sec-tag">¿Cuándo visitarnos?</span>
+    <h2 class="sec-title">Horarios</h2>
+    <p class="sec-sub">Abrimos casi todos los días. Sin reservación necesaria.</p>
+
+    <div class="hours-table">
+      <div class="hour-row">
+        <span class="hour-day">Lunes – Martes</span>
+        <span class="hour-time">1:00 pm – 12:00 am</span>
+      </div>
+      <div class="hour-row">
+        <span class="hour-day">Miércoles – Jueves</span>
+        <span class="hour-time">1:00 pm – 12:00 am</span>
+      </div>
+      <div class="hour-row">
+        <span class="hour-day">Viernes – Sábado</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="hour-time">1:00 pm – 1:00 am</span>
+          <span class="hour-badge">
+            <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f3ba.png" alt="🎺"> Mariachi
+          </span>
+        </div>
+      </div>
+      <div class="hour-row">
+        <span class="hour-day">Domingo</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="hour-time">12:00 pm – 10:00 pm</span>
+          <span class="hour-badge">
+            <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f525.png" alt="🔥"> Parrilla
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="open-indicator">
+      <div class="dot-green"></div>
+      Abiertos todos los días · Sin reservación · Te esperamos
+    </div>
+  </div>
+</section>
+
+<!-- ── RESEÑAS ── -->
+<section class="resenas">
+  <div class="container">
+    <span class="sec-tag">Lo que dicen nuestros clientes</span>
+    <h2 class="sec-title">+<em>11,900</em> reseñas en Google</h2>
+
+    <div class="review-cards">
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-av" style="background:#E8621A;">M</div>
+          <div>
+            <div class="review-name">Marco A.</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-source">Google · enero 2025</div>
+          </div>
+        </div>
+        <div class="review-text">"La cochinita pibil es de las mejores de CDMX. El ambiente con mariachi te hace sentir en una cantina de verdad. Volveré muchas veces."</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-av" style="background:#C84F10;">L</div>
+          <div>
+            <div class="review-name">Laura P.</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-source">Google · noviembre 2025</div>
+          </div>
+        </div>
+        <div class="review-text">"Lugar impresionante, decoración cálida, servicio atento. El mole estaba exquisito. Perfecto para ir con familia o amigos."</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-head">
+          <div class="review-av" style="background:#2E1800;">C</div>
+          <div>
+            <div class="review-name">Carlos R.</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-source">Foursquare · 8.4/10</div>
+          </div>
+        </div>
+        <div class="review-text">"La tampiqueña es una obra de arte. Probably the best meal I had while in Mexico City. Prices are very reasonable for the quality."</div>
+      </div>
+    </div>
+
+    <p class="review-cta">
+      <a href="https://www.google.com/maps/place/La+Coyoacana/@19.349093,-99.161357,17z/" target="_blank">Ver todas las reseñas en Google Maps →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── UBICACIÓN ── -->
+<section class="ubicacion" id="ubicacion">
+  <div class="container">
+    <span class="sec-tag">¿Dónde estamos?</span>
+    <h2 class="sec-title">Encuéntranos en <em>Coyoacán</em></h2>
+    <p class="sec-sub">A 63 metros del Jardín Hidalgo, en el corazón del barrio más bohemio de CDMX.</p>
+
+    <div class="map-wrap">
+      <iframe
+        src="https://maps.google.com/maps?q=19.349093,-99.161357&z=16&output=embed"
+        allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación La Coyoacana">
+      </iframe>
+      <div class="address-row">
+        <div class="address-text">
+          <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4cd.png" alt="📍">
+          Higuera 14, Coyoacán, CDMX 04000
+        </div>
+        <a href="https://maps.app.goo.gl/C6Szp9wrvBhxgr3NA" target="_blank" class="address-link">Abrir Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section class="cta-final">
+  <span class="sec-tag">¿Listo para vivir la experiencia?</span>
+  <h2 class="sec-title">Ven a <em style="color:rgba(255,255,255,0.85);">La Coyoacana</em></h2>
+  <p class="sec-sub">Sin reservaciones. Sin protocolos. Solo buena comida, mariachi y la mejor compañía.</p>
+  <div class="cta-btns">
+    <a href="tel:+525556585337" class="btn btn-white">
+      <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4de.png" alt="📞">
+      Llamar: (55) 5658-5337
+    </a>
+    <a href="https://maps.app.goo.gl/C6Szp9wrvBhxgr3NA" target="_blank" class="btn btn-dark-outline">
+      <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4cd.png" alt="📍">
+      Cómo llegar — Higuera 14
+    </a>
+    <a href="https://www.instagram.com/la.coyoacanaoficial/" target="_blank" class="btn btn-dark-outline">
+      <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4f8.png" alt="📸">
+      @la.coyoacanaoficial
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">La Coyoacana</div>
+  <div class="footer-links">
+    <a href="#menu">Menú</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="tel:+525556585337">(55) 5658-5337</a>
+  </div>
+  <p class="footer-copy">Higuera 14, Coyoacán, CDMX · Todos los derechos reservados</p>
+</footer>
+
+<!-- ── STICKY BAR MÓVIL ── -->
+<div class="sticky-bar">
+  <a href="tel:+525556585337" class="btn btn-orange">
+    <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4de.png" alt="📞"> Llamar
+  </a>
+  <a href="#menu" class="btn" style="background:var(--crema2);color:var(--oscuro);font-weight:700;">
+    <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f37d-fe0f.png" alt="🍽"> Menú
+  </a>
+  <a href="https://maps.app.goo.gl/C6Szp9wrvBhxgr3NA" target="_blank" class="btn btn-oro">
+    <img class="e" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple/img/apple/64/1f4cd.png" alt="📍"> Llegar
+  </a>
+</div>
+
+<script>
+  function showTab(cat, btn) {
+    document.querySelectorAll('.menu-cat').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('cat-' + cat).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
