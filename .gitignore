@@ -24,3 +24,10 @@ assets/piloncillo/
 assets/elcentenario/
 assets/elvilsito/
 assets/lasecina/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
